@@ -1,3 +1,4 @@
+# app/models/booking.py
 from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
 from sqlalchemy.orm import relationship
 from datetime import datetime
@@ -13,5 +14,5 @@ class Booking(Base):
     travel_date = Column(DateTime, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-    user = relationship("User")
+    user = relationship("User", back_populates="bookings")
     bus = relationship("Bus", back_populates="bookings")

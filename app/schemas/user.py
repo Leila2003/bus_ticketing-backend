@@ -1,32 +1,37 @@
+# app/schemas/user.py
 from pydantic import BaseModel, EmailStr
+from typing import Optional
 
-# What the user sends when registering
 class UserCreate(BaseModel):
     name: str
     email: EmailStr
     password: str
+    # client by default — admin must be set manually
+    role: Optional[str] = "client"
 
-# What we send back (never send password back!)
 class UserResponse(BaseModel):
     id: int
     name: str
     email: str
     is_active: bool
+    role: str
 
     class Config:
         from_attributes = True
 
-# What the user sends when updating their profile
 class UserUpdate(BaseModel):
-    name: str | None = None
-    email: EmailStr | None = None
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+    is_active: Optional[bool] = None
+    role: Optional[str] = None
 
-# What the user sends when logging in
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str
 
-# What we send back after a successful login
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+    role: str
+    user_id: int
+    name: str        # ← add this    # ← we send user id so React can use it
